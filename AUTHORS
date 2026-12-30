@@ -1,0 +1,4 @@
+Ivan Weinberg <ivan.weinberg@globant.com>
+
+Design session used Glob.AI Router model ID `glob-ai-router/auto-router`.
+That identifier is a gateway / catalog entry, not a concrete downstream LLM.

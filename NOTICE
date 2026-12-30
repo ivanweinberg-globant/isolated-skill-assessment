@@ -1,0 +1,13 @@
+isolated-skill-assessment
+Copyright (c) 2026 Ivan Weinberg / Globant
+
+Author: Ivan Weinberg <ivan.weinberg@globant.com>
+Organization: Globant
+
+This repository was designed with assistance from Glob.AI Router
+(`glob-ai-router/auto-router`). The router is a virtual model ID. The
+concrete upstream model selected for any given turn is not recorded in
+this tree and must not be guessed.
+
+Do not copy host credentials, Coda `config.json`, org/project UUIDs,
+OAuth tokens, or extracted untrusted archives into this repository.

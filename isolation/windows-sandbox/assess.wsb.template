@@ -1,0 +1,20 @@
+<Configuration>
+  <vGPU>Disable</vGPU>
+  <Networking>Disable</Networking>
+  <AudioInput>Disable</AudioInput>
+  <VideoInput>Disable</VideoInput>
+  <ProtectedClient>Enable</ProtectedClient>
+  <PrinterRedirection>Disable</PrinterRedirection>
+  <ClipboardRedirection>Disable</ClipboardRedirection>
+  <MemoryInMB>4096</MemoryInMB>
+  <!--
+    Replace HOST_QUARANTINE_DIR with a folder that contains ONLY a copy of the ZIP.
+    Never map Downloads, a home profile, or a repo with secrets.
+  -->
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>HOST_QUARANTINE_DIR</HostFolder>
+      <ReadOnly>true</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+</Configuration>

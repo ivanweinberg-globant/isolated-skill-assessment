@@ -1,0 +1,27 @@
+# Rootless static inspector. No privileged ops. No default network.
+# Build: podman build --network=none -t localhost/isa-inspector:local -f isolation/podman/Containerfile .
+FROM debian:bookworm-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        unzip \
+        python3 \
+        file \
+        findutils \
+        coreutils \
+    && rm -rf /var/lib/apt/lists/*
+
+# Tools only. The archive is copied in at runtime, never baked into the image.
+WORKDIR /work
+RUN useradd --create-home --uid 1000 --shell /usr/sbin/nologin inspector \
+    && mkdir -p /work/in /work/out \
+    && chown -R inspector:inspector /work
+
+USER inspector
+COPY --chown=inspector:inspector isolation/podman/inspect-inside.sh /usr/local/bin/inspect-inside.sh
+
+# Default: list + hash only. Extraction stays opt-in via env.
+ENTRYPOINT ["/bin/sh", "/usr/local/bin/inspect-inside.sh"]

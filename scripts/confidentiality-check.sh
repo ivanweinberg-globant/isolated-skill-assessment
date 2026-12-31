@@ -63,10 +63,13 @@ REPO_GH_RE='github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+'
 
 # scan_re PATTERN [case-insensitive]
 # Prints "line: snippet" (snippet capped at 80 chars), one per match.
+# -a treats the file as text even if it contains NUL bytes (e.g. transcripts
+# that captured binary tool output); without it grep prints "Binary file ...
+# matches" and the findings are lost.
 scan_re() {
   _ci=""
   [ "${2:-0}" = "1" ] && _ci="-i"
-  grep -n $_ci -E "$1" "$FILE" 2>/dev/null | awk -F: '{
+  grep -a -n $_ci -E "$1" "$FILE" 2>/dev/null | awk -F: '{
     line = $1
     rest = $0
     sub(/^[0-9]+:/, "", rest)
@@ -83,7 +86,7 @@ scan_watchlist() {
     case "$term" in
       '' | \#*) continue ;;
     esac
-    grep -n -i -F "$term" "$FILE" 2>/dev/null | awk -F: '{
+    grep -a -n -i -F "$term" "$FILE" 2>/dev/null | awk -F: '{
       line = $1
       rest = $0
       sub(/^[0-9]+:/, "", rest)

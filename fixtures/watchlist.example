@@ -1,0 +1,9 @@
+# Watchlist example for scripts/confidentiality-check.sh / .ps1
+# One term per line. Lines starting with # are ignored.
+# Replace the placeholder terms below with the real client, project, and
+# repository names that must not appear in the file being checked.
+Acme Corp
+Project Phoenix
+acme-internal
+phoenix-dashboard
+acme-corp/internal-tools

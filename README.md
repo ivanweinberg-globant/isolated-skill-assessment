@@ -68,6 +68,11 @@ Windows PowerShell equivalents live next to the POSIX scripts:
 
 Then in Coda: `/skills refresh` and invoke `/isolated-skill-assessment`.
 
+A second skill, `evidence-sanitizer`, exports Coda session transcripts
+(`scripts/export-transcript.sh`) and checks evidence-pack material against the
+six confidentiality boxes (`scripts/confidentiality-check.sh`) before it is
+shared.
+
 ## What this repo will not do
 
 - Extract or execute an untrusted ZIP on the durable host

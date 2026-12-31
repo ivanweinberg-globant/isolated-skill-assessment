@@ -31,11 +31,30 @@ need "isolation/disposable-vm/run-inspect.sh"
 need "isolation/windows-sandbox/assess.wsb.template"
 need "templates/evidence-pack/00-provenance.md"
 need "docs/debian-sync.md"
+need "scripts/export-transcript.sh"
+need "scripts/export-transcript.ps1"
+need "scripts/confidentiality-check.sh"
+need "scripts/confidentiality-check.ps1"
+need ".coda/skills/evidence-sanitizer/SKILL.md"
+need "fixtures/watchlist.example"
+need "fixtures/confidentiality-sample.md"
 
 # Frontmatter sanity
 if ! grep -q '^name: isolated-skill-assessment$' "$ROOT/.coda/skills/isolated-skill-assessment/SKILL.md"; then
   echo "SKILL.md name field missing or wrong"
   fail=1
+fi
+if ! grep -q '^name: evidence-sanitizer$' "$ROOT/.coda/skills/evidence-sanitizer/SKILL.md"; then
+  echo "evidence-sanitizer SKILL.md name field missing or wrong"
+  fail=1
+fi
+
+# No tracked work/ paths (transcripts and reports are local-only)
+if command -v git >/dev/null 2>&1 && git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1; then
+  if git -C "$ROOT" ls-files --error-unmatch -- 'work/*' >/dev/null 2>&1; then
+    echo "tracked work/ path found — refuse"
+    fail=1
+  fi
 fi
 
 # No committed archives
